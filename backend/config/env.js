@@ -11,7 +11,10 @@
      DB_URI: process.env.DB_URI,
      JWT_SECRET: process.env.JWT_SECRET || generateSecureKey(),
      JWT_EXPIRE: process.env.JWT_EXPIRE || '30d',
-     BASE_URL: process.env.BASE_URL || 'http://localhost:5000'
+     BASE_URL: process.env.BASE_URL || 'http://localhost:5000',
+     ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS
+       ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+       : ['http://localhost:3000']
    };
 
    // Log the config (excluding sensitive data)
