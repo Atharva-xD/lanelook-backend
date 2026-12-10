@@ -2,6 +2,7 @@
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const { config } = require('./config/env');
 const slotRoutes = require('./routes/slots');
 const cartRoutes = require('./routes/cart');
 const wishlistRoutes = require('./routes/wishlist');
@@ -13,12 +14,8 @@ const orderRoutes = require('./routes/orders');
 const app = express();
 
 // Middleware
-const allowedOrigins = [
-  'https://lanelook-backend.vercel.app', // Vercel frontend
-  // 'http://localhost:3000', // Uncomment for local development
-];
 app.use(cors({
-  origin: allowedOrigins,
+  origin: config.ALLOWED_ORIGINS,
   credentials: true,
 }));
 app.use(express.json());
