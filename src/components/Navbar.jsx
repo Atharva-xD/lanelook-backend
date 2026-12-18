@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import CartOverlay from "./CartOverlay.js";
-import WishlistOverlay from "./WishlistOverlay.js";
-import SearchOverlay from "./SearchOverlay.js";
+import CartOverlay from "./CartOverlay.jsx";
+import WishlistOverlay from "./WishlistOverlay.jsx";
+import SearchOverlay from "./SearchOverlay.jsx";
 import { FaSearch, FaShoppingCart, FaHeart } from "react-icons/fa";
 import { motion } from "framer-motion";
-import Signin from "./SignIn.js";
-import Register from "./Register.js";
+import Signin from "./SignIn.jsx";
+import Register from "./Register.jsx";
 import { useAuth } from '../context/AuthContext';
 
 // Constants
