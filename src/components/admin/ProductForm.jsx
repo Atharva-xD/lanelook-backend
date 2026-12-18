@@ -1,46 +1,44 @@
-// ProductForm.js
-import React, { useState } from "react";
-import "./ProductForm.css";
+import React, { useState } from 'react';
 import axios from 'axios';
-import { usePopup } from '../../../context/PopupContext';
+import { useNavigate } from 'react-router-dom';
+import './ProductForm.css';
 
-const API_URL = process.env.REACT_APP_API_URL;
-
-const ProductForm = ({ onAddProduct }) => {
+const ProductForm = () => {
+  const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
-    name: "",
-    description: "",
-    price: "",
-    image: "",
-    images: [""], // Initialize with one empty image field
-    category: "",
-    about: "",
-    productId: "",
-    frameStyle: "",
-    modelNo: "",
-    frameWidth: "",
-    frameDimensions: "",
-    frameColour: "",
-    weight: "",
-    weightGroup: "",
-    material: "",
-    frameMaterial: "",
-    templeMaterial: "",
-    prescriptionType: "",
-    visionType: "",
-    frameStyleSecondary: "",
-    collection: "",
-    warranty: "",
-    gender: "",
-    height: "",
-    condition: "",
-    templeColour: "",
-    brandName: "",
-    productType: "",
-    frameType: "",
-    frameShape: ""
+    name: '',
+    description: '',
+    price: '',
+    image: '',
+    images: [''], // Initialize with one empty image field
+    category: '',
+    about: '',
+    productId: '',
+    frameStyle: '',
+    modelNo: '',
+    frameWidth: '',
+    frameDimensions: '',
+    frameColour: '',
+    weight: '',
+    weightGroup: '',
+    material: '',
+    frameMaterial: '',
+    templeMaterial: '',
+    prescriptionType: '',
+    visionType: '',
+    frameStyleSecondary: '',
+    collection: '',
+    warranty: '',
+    gender: '',
+    height: '',
+    condition: '',
+    templeColour: '',
+    brandName: '',
+    productType: '',
+    frameType: '',
+    frameShape: ''
   });
-  const { showPopup } = usePopup();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -64,7 +62,7 @@ const ProductForm = ({ onAddProduct }) => {
   const addImageField = () => {
     setFormData(prevState => ({
       ...prevState,
-      images: [...prevState.images, ""]
+      images: [...prevState.images, '']
     }));
   };
 
@@ -81,17 +79,12 @@ const ProductForm = ({ onAddProduct }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       // Filter out empty image URLs and ensure at least one image
-      const filteredImages = formData.images.filter(img => img.trim() !== "");
+      const filteredImages = formData.images.filter(img => img.trim() !== '');
       
       if (filteredImages.length === 0) {
-        showPopup({
-          type: 'error',
-          title: 'Validation Error',
-          message: 'At least one image is required',
-        });
+        alert('At least one image is required');
         return;
       }
 
@@ -102,70 +95,17 @@ const ProductForm = ({ onAddProduct }) => {
       };
 
       const response = await axios.post(`${API_URL}/api/products`, productData);
-      const resData = response.data;
-      if (resData.status === 'success') {
-        showPopup({
-          type: 'success',
-          title: 'Success',
-          message: resData.message || 'Product added successfully!',
-          autoClose: true
-        });
-        onAddProduct(resData.data);
-        // Reset form fields
-        setFormData({
-          name: "",
-          description: "",
-          price: "",
-          image: "",
-          images: [""],
-          category: "",
-          about: "",
-          productId: "",
-          frameStyle: "",
-          modelNo: "",
-          frameWidth: "",
-          frameDimensions: "",
-          frameColour: "",
-          weight: "",
-          weightGroup: "",
-          material: "",
-          frameMaterial: "",
-          templeMaterial: "",
-          prescriptionType: "",
-          visionType: "",
-          frameStyleSecondary: "",
-          collection: "",
-          warranty: "",
-          gender: "",
-          height: "",
-          condition: "",
-          templeColour: "",
-          brandName: "",
-          productType: "",
-          frameType: "",
-          frameShape: ""
-        });
-      } else {
-        showPopup({
-          type: 'error',
-          title: 'Error',
-          message: resData.message || 'Error adding product',
-        });
-      }
-    } catch (err) {
-      const resData = err.response?.data;
-      showPopup({
-        type: 'error',
-        title: 'Error',
-        message: resData?.message || err.message || 'Error adding product',
-      });
+
+      navigate('/admin/products');
+    } catch (error) {
+
     }
   };
 
   return (
-    <div className="product-form">
-      <h4>Add New Product</h4>
-      <form onSubmit={handleSubmit}>
+    <div className="product-form-container">
+      <h2>Add New Product</h2>
+      <form onSubmit={handleSubmit} className="product-form">
         <div className="form-section">
           <h3>Basic Information</h3>
           <div className="form-group">
@@ -175,6 +115,17 @@ const ProductForm = ({ onAddProduct }) => {
               id="name"
               name="name"
               value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="description">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              value={formData.description}
               onChange={handleChange}
               required
             />
@@ -244,17 +195,6 @@ const ProductForm = ({ onAddProduct }) => {
               <option value="screen">Screen Glasses</option>
               <option value="power">Power Glasses</option>
             </select>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="description">Description</label>
-            <textarea
-              id="description"
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              required
-            />
           </div>
 
           <div className="form-group">
